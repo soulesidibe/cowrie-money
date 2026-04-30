@@ -1,0 +1,4 @@
+appId: com.orange.myorange.osn
+---
+- tapOn:
+    text: "Voir plus"

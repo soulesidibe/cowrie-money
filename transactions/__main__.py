@@ -19,6 +19,7 @@ from transactions.cli import CliArgs, parse_args
 from transactions.djamo_extractor import DjamoExtractor
 from transactions.filter import filter_transactions
 from transactions.maestro_driver import MaestroDriver
+from transactions.orange_money_extractor import OrangeMoneyExtractor
 from transactions.output import format_json, format_pretty
 from transactions.persistor import RunPersistor
 from transactions.schema import ExtractionError, Transaction
@@ -103,6 +104,7 @@ def _build_extractors(
     factories = {
         "wave": lambda: WaveExtractor(driver, auth, today=today),
         "djamo": lambda: DjamoExtractor(driver, auth),
+        "orange_money": lambda: OrangeMoneyExtractor(driver, auth),
     }
     return [factories[name]() for name in apps]
 
