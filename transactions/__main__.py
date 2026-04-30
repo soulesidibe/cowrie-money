@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 
 from transactions.analyzer import LlmAnalyzer
 from transactions.auth_detector import AuthDetector
+from transactions.cli import parse_args
 from transactions.filter import filter_transactions
 from transactions.maestro_driver import MaestroDriver
 from transactions.persistor import RunPersistor
@@ -16,25 +17,36 @@ DEFAULT_LAST_N = 10
 RUNS_DIR = Path("runs")
 
 
-async def _run() -> int:
+async def _run(argv: list[str]) -> int:
     load_dotenv()
+
+    today = date.today()
+    args = parse_args(argv, today=today)
 
     started_at = datetime.now(timezone.utc)
 
     driver = MaestroDriver()
     auth = AuthDetector(driver)
-    extractor = WaveExtractor(driver, auth, today=date.today())
+    extractor = WaveExtractor(driver, auth, today=today)
 
     transactions = extractor.extract()
-    transactions = filter_transactions(transactions, last_n=DEFAULT_LAST_N)
+
+    has_date_range = args.start is not None or args.end is not None
+    transactions = filter_transactions(
+        transactions,
+        keyword=args.keyword,
+        start=args.start,
+        end=args.end,
+        last_n=None if has_date_range else DEFAULT_LAST_N,
+    )
 
     ended_at = datetime.now(timezone.utc)
 
     persistor = RunPersistor(RUNS_DIR)
     inputs = {
-        "keyword": None,
-        "start": None,
-        "end": None,
+        "keyword": args.keyword,
+        "start": args.start.isoformat() if args.start else None,
+        "end": args.end.isoformat() if args.end else None,
         "apps": ["wave"],
         "ask": None,
         "json": False,
@@ -44,7 +56,7 @@ async def _run() -> int:
         transactions=transactions,
         started_at=started_at,
         ended_at=ended_at,
-        command="python -m transactions",
+        command="python -m transactions " + " ".join(argv),
         inputs=inputs,
         apps_used=["wave"],
         errors=[],
@@ -59,7 +71,7 @@ async def _run() -> int:
 
 
 def main() -> int:
-    return asyncio.run(_run())
+    return asyncio.run(_run(sys.argv[1:]))
 
 
 if __name__ == "__main__":

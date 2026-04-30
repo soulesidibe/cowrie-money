@@ -3,6 +3,7 @@ import io
 import re
 from datetime import date, datetime, timezone
 
+from parsers._dates import resolve_year
 from transactions.schema import Transaction
 
 _MONTHS = {
@@ -49,7 +50,8 @@ def _parse_date(text: str, today: date) -> str | None:
     month = _MONTHS.get(mon_abbrev)
     if month is None:
         return None
-    dt = datetime(today.year, month, int(day), int(hour), int(minute), tzinfo=timezone.utc)
+    year = resolve_year(today_year=today.year, explicit_year=None)
+    dt = datetime(year, month, int(day), int(hour), int(minute), tzinfo=timezone.utc)
     return dt.isoformat()
 
 
