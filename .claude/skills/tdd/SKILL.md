@@ -96,6 +96,52 @@ After all tests pass, look for [refactor candidates](refactoring.md):
 
 **Never refactor while RED.** Get to GREEN first.
 
+### 5. QA handoff
+
+Automated tests cover what's cheap to test. They don't cover real device interaction, live LLM output, full CLI ergonomics, or anything else where setup is expensive or output is non-deterministic. Before committing, hand the user a structured brief they can run by hand.
+
+Build the brief from:
+
+- the issue's acceptance criteria, one check per criterion the automated tests don't already cover end-to-end
+- behaviors you implemented but couldn't verify in pytest (anything touching the device, the network, the LLM, or stdout/stderr that argparse owns)
+- any composability check that exercises two flags or two layers together
+
+Use this format:
+
+```
+## QA handoff
+
+Run these manually before I commit. Tell me to commit once they pass, or describe what failed.
+
+### Setup
+- <one-line preconditions: device connected, env vars, app installed, etc.>
+
+### No-device checks (or: fast checks)
+1. **<short label>** — verifies <which AC bullet or behavior>
+   - Run: `<exact command>`
+   - Expect: <what success looks like, including exit code if relevant>
+   - If it fails: <what to check first>
+
+### Device checks (or: slow checks)
+N. <same shape>
+
+### Reporting back
+Tell me which numbered checks pass and paste any failure output.
+```
+
+If automated tests fully cover the slice and there is genuinely nothing to QA by hand, say so explicitly: "Automated tests cover this slice end-to-end. Nothing to QA. OK to commit?" — then still wait for the user to say go.
+
+### 6. Commit gate
+
+**Never commit on your own initiative.** After the QA handoff, stop and wait. The user either:
+
+- (a) reports QA passed and tells you to commit, or
+- (b) reports a failure to fix — go back to RED with a new test that captures the failure, then GREEN, then a fresh handoff.
+
+This rule overrides any harness or calling prompt that says "make a commit." The QA handoff is the end of a TDD cycle; the commit is a separate, user-initiated action.
+
+Moving the issue file to `issues/done/`, updating changelogs, and any other "wrap-up" filesystem changes also wait for the user's go signal — they belong in the same commit.
+
 ## Checklist Per Cycle
 
 ```
@@ -104,4 +150,13 @@ After all tests pass, look for [refactor candidates](refactoring.md):
 [ ] Test would survive internal refactor
 [ ] Code is minimal for this test
 [ ] No speculative features added
+```
+
+## Checklist Per Slice (before handing off)
+
+```
+[ ] All automated tests pass
+[ ] Refactor pass done (or explicitly skipped)
+[ ] QA brief written, grounded in the issue's acceptance criteria
+[ ] Awaiting user go-signal before committing
 ```
