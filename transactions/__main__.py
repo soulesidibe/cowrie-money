@@ -7,10 +7,12 @@ from dotenv import load_dotenv
 
 from transactions.analyzer import LlmAnalyzer
 from transactions.auth_detector import AuthDetector
-from transactions.cli import parse_args
+from transactions.cli import CliArgs, parse_args
 from transactions.filter import filter_transactions
 from transactions.maestro_driver import MaestroDriver
+from transactions.output import format_json, format_pretty
 from transactions.persistor import RunPersistor
+from transactions.schema import Transaction
 from transactions.wave_extractor import WaveExtractor
 
 DEFAULT_LAST_N = 10
@@ -43,15 +45,7 @@ async def _run(argv: list[str]) -> int:
     ended_at = datetime.now(timezone.utc)
 
     persistor = RunPersistor(RUNS_DIR)
-    inputs = {
-        "keyword": args.keyword,
-        "start": args.start.isoformat() if args.start else None,
-        "end": args.end.isoformat() if args.end else None,
-        "apps": ["wave"],
-        "ask": None,
-        "json": False,
-        "no_llm": False,
-    }
+    inputs = _inputs_dict(args)
     persistor.write(
         transactions=transactions,
         started_at=started_at,
@@ -62,12 +56,38 @@ async def _run(argv: list[str]) -> int:
         errors=[],
     )
 
+    output = await _produce_output(transactions, args, inputs)
+    print(output)
+    return 0
+
+
+def _inputs_dict(args: CliArgs) -> dict:
+    return {
+        "keyword": args.keyword,
+        "start": args.start.isoformat() if args.start else None,
+        "end": args.end.isoformat() if args.end else None,
+        "apps": ["wave"],
+        "ask": args.ask,
+        "json": args.json,
+        "no_llm": args.no_llm,
+    }
+
+
+async def _produce_output(
+    transactions: list[Transaction], args: CliArgs, inputs: dict,
+) -> str:
+    if args.json:
+        return format_json(transactions)
+    if args.no_llm:
+        return format_pretty(transactions)
     analyzer = LlmAnalyzer()
-    markdown = await analyzer.summarize(
+    if args.ask:
+        return await analyzer.ask(
+            transactions, question=args.ask, run_inputs=inputs, warnings=[],
+        )
+    return await analyzer.summarize(
         transactions, run_inputs=inputs, warnings=[],
     )
-    print(markdown)
-    return 0
 
 
 def main() -> int:

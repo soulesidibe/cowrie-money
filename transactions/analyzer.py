@@ -28,6 +28,48 @@ _SUMMARY_INSTRUCTIONS = (
     "7. If a Warnings list is non-empty, add a final 'Warnings' section listing failed apps."
 )
 
+_ASK_INSTRUCTIONS = (
+    "Answer the user's question grounded in the transactions context above. "
+    "Cite specific transactions when relevant. Output markdown."
+)
+
+
+def _build_context_block(
+    transactions: list[Transaction],
+    run_inputs: dict,
+    warnings: list[dict],
+) -> str:
+    payload = json.dumps(
+        {
+            "transactions": [t.to_dict() for t in transactions],
+            "run_inputs": run_inputs,
+            "warnings": warnings,
+        },
+        ensure_ascii=False,
+    )
+    return f"<transactions_context>\n{payload}\n</transactions_context>"
+
+
+def build_summary_prompt(
+    transactions: list[Transaction],
+    *,
+    run_inputs: dict,
+    warnings: list[dict],
+) -> str:
+    context = _build_context_block(transactions, run_inputs, warnings)
+    return f"{context}\n\n{_SUMMARY_INSTRUCTIONS}"
+
+
+def build_ask_prompt(
+    transactions: list[Transaction],
+    *,
+    run_inputs: dict,
+    warnings: list[dict],
+    question: str,
+) -> str:
+    context = _build_context_block(transactions, run_inputs, warnings)
+    return f"{context}\n\n{_ASK_INSTRUCTIONS}\n\nQuestion: {question}"
+
 
 class LlmAnalyzer:
     def __init__(self, *, model: str = DEFAULT_MODEL):
@@ -40,18 +82,28 @@ class LlmAnalyzer:
         run_inputs: dict,
         warnings: list[dict],
     ) -> str:
-        context = json.dumps(
-            {
-                "transactions": [t.to_dict() for t in transactions],
-                "run_inputs": run_inputs,
-                "warnings": warnings,
-            },
-            ensure_ascii=False,
+        prompt = build_summary_prompt(
+            transactions, run_inputs=run_inputs, warnings=warnings,
         )
-        prompt = (
-            f"<transactions_context>\n{context}\n</transactions_context>\n\n"
-            f"{_SUMMARY_INSTRUCTIONS}"
+        return await self._run(prompt)
+
+    async def ask(
+        self,
+        transactions: list[Transaction],
+        *,
+        question: str,
+        run_inputs: dict,
+        warnings: list[dict],
+    ) -> str:
+        prompt = build_ask_prompt(
+            transactions,
+            run_inputs=run_inputs,
+            warnings=warnings,
+            question=question,
         )
+        return await self._run(prompt)
+
+    async def _run(self, prompt: str) -> str:
         options = ClaudeAgentOptions(
             model=self.model,
             system_prompt=_SYSTEM_PROMPT,

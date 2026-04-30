@@ -8,6 +8,9 @@ class CliArgs:
     keyword: str | None
     start: date | None
     end: date | None
+    ask: str | None
+    json: bool
+    no_llm: bool
 
 
 def _parse_date(value: str) -> date:
@@ -22,6 +25,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--keyword", type=str, default=None)
     p.add_argument("--start", type=_parse_date, default=None)
     p.add_argument("--end", type=_parse_date, default=None)
+    p.add_argument("--ask", type=str, default=None)
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--no-llm", dest="no_llm", action="store_true")
     return p
 
 
@@ -38,4 +44,14 @@ def parse_args(argv: list[str], *, today: date) -> CliArgs:
     if start is not None and end is not None and end < start:
         parser.error(f"--end ({end.isoformat()}) is before --start ({start.isoformat()})")
 
-    return CliArgs(keyword=ns.keyword, start=start, end=end)
+    if ns.ask is not None and ns.json:
+        parser.error("--ask and --json cannot be used together")
+
+    return CliArgs(
+        keyword=ns.keyword,
+        start=start,
+        end=end,
+        ask=ns.ask,
+        json=ns.json,
+        no_llm=ns.no_llm,
+    )
