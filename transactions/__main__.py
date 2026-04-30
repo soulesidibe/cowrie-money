@@ -31,7 +31,7 @@ async def _run(argv: list[str]) -> int:
     auth = AuthDetector(driver)
     extractor = WaveExtractor(driver, auth, today=today)
 
-    transactions = extractor.extract()
+    transactions = extractor.extract(stop_at_date=args.start)
 
     has_date_range = args.start is not None or args.end is not None
     transactions = filter_transactions(
