@@ -117,3 +117,12 @@ def test_apps_empty_string_exits_non_zero():
     with pytest.raises(SystemExit) as e:
         parse_args(["--apps", ""], today=TODAY)
     assert e.value.code != 0
+
+
+def test_help_text_documents_exit_codes(capsys):
+    with pytest.raises(SystemExit):
+        parse_args(["--help"], today=TODAY)
+    out = capsys.readouterr().out
+    assert "Exit codes" in out
+    assert "0" in out
+    assert "non-zero" in out or "1" in out

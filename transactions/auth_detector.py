@@ -4,6 +4,10 @@ import time
 from transactions.maestro_driver import MaestroDriver
 
 
+class AuthDeclined(Exception):
+    pass
+
+
 class AuthDetector:
     def __init__(
         self,
@@ -37,9 +41,14 @@ class AuthDetector:
         self._stdout.write(
             f"Could not auto-detect post-auth state for {app_label}. "
             f"Authenticate the app, then press Enter to continue. "
+            f"Send EOF (Ctrl+D) to skip this app. "
         )
         self._stdout.flush()
-        self._stdin.readline()
+        line = self._stdin.readline()
+        if line == "":
+            raise AuthDeclined(
+                f"user declined auth fallback for {app_label}"
+            )
 
 
 def _hierarchy_contains_landmark(hierarchy: str, landmark: str) -> bool:

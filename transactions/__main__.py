@@ -1,3 +1,11 @@
+"""Aggregate transactions across mobile money and banking apps and analyze with Claude.
+
+Exit codes:
+  0  Run completed (with or without per-app warnings).
+  2  Bad CLI arguments (argparse).
+  1  Fatal: every selected app failed to extract, so there was nothing to analyze.
+"""
+
 import asyncio
 import sys
 from datetime import date, datetime, timezone
@@ -13,11 +21,14 @@ from transactions.filter import filter_transactions
 from transactions.maestro_driver import MaestroDriver
 from transactions.output import format_json, format_pretty
 from transactions.persistor import RunPersistor
-from transactions.schema import Transaction
+from transactions.schema import ExtractionError, Transaction
 from transactions.wave_extractor import WaveExtractor
 
 DEFAULT_LAST_N = 10
 RUNS_DIR = Path("runs")
+
+EXIT_OK = 0
+EXIT_FATAL = 1
 
 
 async def _run(argv: list[str]) -> int:
@@ -33,8 +44,12 @@ async def _run(argv: list[str]) -> int:
     extractors = _build_extractors(args.apps, driver, auth, today=today)
 
     transactions: list[Transaction] = []
-    for extractor in extractors:
-        transactions.extend(extractor.extract(stop_at_date=args.start))
+    errors: list[ExtractionError] = []
+    for app_name, extractor in zip(args.apps, extractors):
+        rows, err = _safe_extract(app_name, extractor, stop_at_date=args.start)
+        transactions.extend(rows)
+        if err is not None:
+            errors.append(err)
 
     transactions.sort(key=lambda t: t.timestamp, reverse=True)
 
@@ -49,6 +64,7 @@ async def _run(argv: list[str]) -> int:
 
     ended_at = datetime.now(timezone.utc)
 
+    error_dicts = [e.to_dict() for e in errors]
     persistor = RunPersistor(RUNS_DIR)
     inputs = _inputs_dict(args)
     persistor.write(
@@ -58,12 +74,27 @@ async def _run(argv: list[str]) -> int:
         command="python -m transactions " + " ".join(argv),
         inputs=inputs,
         apps_used=args.apps,
-        errors=[],
+        errors=error_dicts,
     )
 
-    output = await _produce_output(transactions, args, inputs)
+    if len(errors) == len(args.apps):
+        sys.stderr.write(
+            "All selected apps failed to extract. See run JSON for details.\n"
+        )
+        return EXIT_FATAL
+
+    output = await _produce_output(transactions, args, inputs, error_dicts)
     print(output)
-    return 0
+    return EXIT_OK
+
+
+def _safe_extract(
+    app_name: str, extractor, *, stop_at_date: date | None,
+) -> tuple[list[Transaction], ExtractionError | None]:
+    try:
+        return extractor.extract(stop_at_date=stop_at_date)
+    except Exception as e:
+        return [], ExtractionError(app=app_name, stage="unknown", message=str(e))
 
 
 def _build_extractors(
@@ -89,7 +120,10 @@ def _inputs_dict(args: CliArgs) -> dict:
 
 
 async def _produce_output(
-    transactions: list[Transaction], args: CliArgs, inputs: dict,
+    transactions: list[Transaction],
+    args: CliArgs,
+    inputs: dict,
+    warnings: list[dict],
 ) -> str:
     if args.json:
         return format_json(transactions)
@@ -98,10 +132,10 @@ async def _produce_output(
     analyzer = LlmAnalyzer()
     if args.ask:
         return await analyzer.ask(
-            transactions, question=args.ask, run_inputs=inputs, warnings=[],
+            transactions, question=args.ask, run_inputs=inputs, warnings=warnings,
         )
     return await analyzer.summarize(
-        transactions, run_inputs=inputs, warnings=[],
+        transactions, run_inputs=inputs, warnings=warnings,
     )
 
 

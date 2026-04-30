@@ -16,3 +16,13 @@ class Transaction:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+@dataclass(frozen=True)
+class ExtractionError:
+    app: str
+    stage: str
+    message: str
+
+    def to_dict(self) -> dict:
+        return asdict(self)

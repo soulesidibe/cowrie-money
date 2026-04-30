@@ -23,8 +23,21 @@ def _parse_date(value: str) -> date:
         raise argparse.ArgumentTypeError(f"invalid date {value!r}, expected YYYY-MM-DD") from e
 
 
+_EPILOG = (
+    "Exit codes:\n"
+    "  0  Run completed (with or without per-app warnings).\n"
+    "  1  Fatal: every selected app failed; the LLM was not called.\n"
+    "  2  Bad CLI arguments.\n"
+)
+
+
 def _build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="python -m transactions")
+    p = argparse.ArgumentParser(
+        prog="python -m transactions",
+        description="Aggregate and analyze transactions across mobile money and banking apps.",
+        epilog=_EPILOG,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     p.add_argument("--keyword", type=str, default=None)
     p.add_argument("--start", type=_parse_date, default=None)
     p.add_argument("--end", type=_parse_date, default=None)

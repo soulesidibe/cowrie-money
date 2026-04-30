@@ -75,3 +75,12 @@ def test_ask_prompt_includes_question_verbatim():
     )
 
     assert "totals by counterparty" in prompt
+
+
+def test_summary_prompt_carries_warnings_into_context_block():
+    warnings = [{"app": "djamo", "stage": "auth_wait", "message": "user declined"}]
+
+    prompt = build_summary_prompt([], run_inputs={}, warnings=warnings)
+
+    parsed = json.loads(_extract_context_block(prompt))
+    assert parsed["warnings"] == warnings

@@ -1,6 +1,8 @@
 import io
 
-from transactions.auth_detector import AuthDetector
+import pytest
+
+from transactions.auth_detector import AuthDeclined, AuthDetector
 
 
 class FakeDriver:
@@ -106,3 +108,13 @@ def test_falls_back_to_stdin_prompt_after_timeout():
 
     assert "Could not auto-detect" in out.getvalue()
     assert "Wave" in out.getvalue()
+
+
+def test_raises_auth_declined_when_stdin_returns_eof():
+    driver = FakeDriver(["", "", ""])
+    stdin = io.StringIO("")
+    out = io.StringIO()
+    detector = _detector(driver, stdin=stdin, stdout=out, timeout=2.0)
+
+    with pytest.raises(AuthDeclined):
+        detector.wait_for_landmark("Send", app_label="Wave")
