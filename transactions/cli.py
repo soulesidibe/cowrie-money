@@ -2,6 +2,8 @@ import argparse
 from dataclasses import dataclass
 from datetime import date, datetime
 
+KNOWN_APPS = ["wave", "djamo"]
+
 
 @dataclass(frozen=True)
 class CliArgs:
@@ -11,6 +13,7 @@ class CliArgs:
     ask: str | None
     json: bool
     no_llm: bool
+    apps: list[str]
 
 
 def _parse_date(value: str) -> date:
@@ -28,7 +31,23 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--ask", type=str, default=None)
     p.add_argument("--json", action="store_true")
     p.add_argument("--no-llm", dest="no_llm", action="store_true")
+    p.add_argument("--apps", type=str, default=None)
     return p
+
+
+def _resolve_apps(value: str | None, parser: argparse.ArgumentParser) -> list[str]:
+    if value is None:
+        return list(KNOWN_APPS)
+    apps = [name.strip() for name in value.split(",")]
+    if not apps or any(not name for name in apps):
+        parser.error("--apps must be a non-empty comma-separated list of app names")
+    bogus = [name for name in apps if name not in KNOWN_APPS]
+    if bogus:
+        parser.error(
+            f"unknown app(s): {', '.join(bogus)}. "
+            f"known apps: {', '.join(KNOWN_APPS)}"
+        )
+    return apps
 
 
 def parse_args(argv: list[str], *, today: date) -> CliArgs:
@@ -47,6 +66,8 @@ def parse_args(argv: list[str], *, today: date) -> CliArgs:
     if ns.ask is not None and ns.json:
         parser.error("--ask and --json cannot be used together")
 
+    apps = _resolve_apps(ns.apps, parser)
+
     return CliArgs(
         keyword=ns.keyword,
         start=start,
@@ -54,4 +75,5 @@ def parse_args(argv: list[str], *, today: date) -> CliArgs:
         ask=ns.ask,
         json=ns.json,
         no_llm=ns.no_llm,
+        apps=apps,
     )

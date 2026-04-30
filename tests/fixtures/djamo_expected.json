@@ -1,0 +1,86 @@
+[
+  {
+    "source_app": "djamo",
+    "amount": -11417,
+    "currency": "XOF",
+    "direction": "out",
+    "timestamp": "2026-04-30T16:46:00+00:00",
+    "timestamp_precision": "minute",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "LinkedIn",
+    "raw_text": "LinkedIn\n-11.417 F\n30 avr. - 16:46"
+  },
+  {
+    "source_app": "djamo",
+    "amount": -500000,
+    "currency": "XOF",
+    "direction": "out",
+    "timestamp": "2026-04-30T10:15:00+00:00",
+    "timestamp_precision": "minute",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "À My",
+    "raw_text": "À My\n-500.000 F\n30 avr. - 10:15"
+  },
+  {
+    "source_app": "djamo",
+    "amount": -25000,
+    "currency": "XOF",
+    "direction": "out",
+    "timestamp": "2026-04-29T21:18:00+00:00",
+    "timestamp_precision": "minute",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "À Moi-même",
+    "raw_text": "À Moi-même\n-25.000 F\n29 avr. - 21:18"
+  },
+  {
+    "source_app": "djamo",
+    "amount": 1900000,
+    "currency": "XOF",
+    "direction": "in",
+    "timestamp": "2026-04-29T14:00:00+00:00",
+    "timestamp_precision": "minute",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "Virement via mon Numéro de compte",
+    "raw_text": "Virement via mon Numéro de compte\n+1.900.000 F\n29 avr. - 14:00"
+  },
+  {
+    "source_app": "djamo",
+    "amount": -5000,
+    "currency": "XOF",
+    "direction": "out",
+    "timestamp": "2026-04-29T08:19:00+00:00",
+    "timestamp_precision": "minute",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "À My",
+    "raw_text": "À My\n-5.000 F\n29 avr. - 08:19"
+  },
+  {
+    "source_app": "djamo",
+    "amount": -42724,
+    "currency": "XOF",
+    "direction": "out",
+    "timestamp": "2026-04-27T11:13:00+00:00",
+    "timestamp_precision": "minute",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "Www",
+    "raw_text": "Www\n-42.724 F\n27 avr. - 11:13"
+  },
+  {
+    "source_app": "djamo",
+    "amount": 49500,
+    "currency": "XOF",
+    "direction": "in",
+    "timestamp": "2026-04-27T11:12:00+00:00",
+    "timestamp_precision": "minute",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "De +221775315346",
+    "raw_text": "De +221775315346\n+49.500 F\n27 avr. - 11:12"
+  }
+]

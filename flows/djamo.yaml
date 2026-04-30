@@ -1,0 +1,5 @@
+appId: com.djamo.app
+---
+- scroll
+- tapOn:
+    text: "Tout afficher"

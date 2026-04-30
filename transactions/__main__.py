@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 from transactions.analyzer import LlmAnalyzer
 from transactions.auth_detector import AuthDetector
 from transactions.cli import CliArgs, parse_args
+from transactions.djamo_extractor import DjamoExtractor
 from transactions.filter import filter_transactions
 from transactions.maestro_driver import MaestroDriver
 from transactions.output import format_json, format_pretty
@@ -29,9 +30,13 @@ async def _run(argv: list[str]) -> int:
 
     driver = MaestroDriver()
     auth = AuthDetector(driver)
-    extractor = WaveExtractor(driver, auth, today=today)
+    extractors = _build_extractors(args.apps, driver, auth, today=today)
 
-    transactions = extractor.extract(stop_at_date=args.start)
+    transactions: list[Transaction] = []
+    for extractor in extractors:
+        transactions.extend(extractor.extract(stop_at_date=args.start))
+
+    transactions.sort(key=lambda t: t.timestamp, reverse=True)
 
     has_date_range = args.start is not None or args.end is not None
     transactions = filter_transactions(
@@ -52,7 +57,7 @@ async def _run(argv: list[str]) -> int:
         ended_at=ended_at,
         command="python -m transactions " + " ".join(argv),
         inputs=inputs,
-        apps_used=["wave"],
+        apps_used=args.apps,
         errors=[],
     )
 
@@ -61,12 +66,22 @@ async def _run(argv: list[str]) -> int:
     return 0
 
 
+def _build_extractors(
+    apps: list[str], driver: MaestroDriver, auth: AuthDetector, *, today: date,
+) -> list:
+    factories = {
+        "wave": lambda: WaveExtractor(driver, auth, today=today),
+        "djamo": lambda: DjamoExtractor(driver, auth),
+    }
+    return [factories[name]() for name in apps]
+
+
 def _inputs_dict(args: CliArgs) -> dict:
     return {
         "keyword": args.keyword,
         "start": args.start.isoformat() if args.start else None,
         "end": args.end.isoformat() if args.end else None,
-        "apps": ["wave"],
+        "apps": args.apps,
         "ask": args.ask,
         "json": args.json,
         "no_llm": args.no_llm,

@@ -1,0 +1,103 @@
+element_num,depth,bounds,attributes,parent_num
+0,0,,"",
+1,1,,"",0
+2,2,"[0,0][1344,151]","class=android.widget.FrameLayout; important-for-accessibility=true; enabled=true",1
+3,3,"[0,0][1344,151]","resource-id=com.android.systemui:id/status_bar_launch_animation_container; class=android.widget.FrameLayout; enabled=true",2
+4,3,"[0,0][1344,151]","resource-id=com.android.systemui:id/container; class=android.widget.FrameLayout; enabled=true",2
+5,3,"[0,0][1344,151]","resource-id=com.android.systemui:id/status_bar_container; class=android.widget.FrameLayout; enabled=true",2
+6,4,"[0,0][1344,151]","class=androidx.compose.ui.platform.ComposeView; important-for-accessibility=true; enabled=true",5
+7,5,"[0,0][1344,151]","class=android.view.View; enabled=true",6
+8,6,"[0,0][1344,151]","class=androidx.compose.ui.viewinterop.ViewFactoryHolder; important-for-accessibility=true; enabled=true",7
+9,7,"[0,0][1344,151]","resource-id=com.android.systemui:id/status_bar; class=android.widget.FrameLayout; important-for-accessibility=true; enabled=true",8
+10,8,"[70,0][1274,151]","resource-id=com.android.systemui:id/status_bar_contents; class=android.widget.LinearLayout; enabled=true",9
+11,9,"[82,3][617,151]","resource-id=com.android.systemui:id/status_bar_start_side_container; class=android.widget.FrameLayout; enabled=true",10
+12,10,"[82,3][195,151]","resource-id=com.android.systemui:id/status_bar_start_side_content; class=android.widget.FrameLayout; important-for-accessibility=true; enabled=true",11
+13,11,"[82,3][195,151]","resource-id=com.android.systemui:id/status_bar_start_side_except_heads_up; class=android.widget.LinearLayout; enabled=true",12
+14,12,"[82,49][195,105]","text=19:25; accessibilityText=19:25; resource-id=com.android.systemui:id/clock; class=android.widget.TextView; important-for-accessibility=true; enabled=true",13
+15,9,"[617,3][727,151]","resource-id=com.android.systemui:id/cutout_space_view; class=android.view.View; enabled=true",10
+16,9,"[727,3][1262,151]","resource-id=com.android.systemui:id/status_bar_end_side_container; class=android.widget.FrameLayout; enabled=true",10
+17,10,"[997,3][1262,151]","resource-id=com.android.systemui:id/status_bar_end_side_content; class=android.widget.LinearLayout; enabled=true",16
+18,11,"[997,49][1262,105]","resource-id=com.android.systemui:id/system_icons; class=android.widget.LinearLayout; important-for-accessibility=true; enabled=true",17
+19,12,"[1006,49][1173,105]","resource-id=com.android.systemui:id/statusIcons; class=android.widget.LinearLayout; enabled=true",18
+20,13,"[1006,49][1049,105]","accessibilityText=Bluetooth connected.; class=android.widget.ImageView; important-for-accessibility=true; enabled=true",19
+21,13,"[1049,49][1108,105]","accessibilityText=Orange SN, two bars.; resource-id=com.android.systemui:id/mobile_combo; class=android.widget.FrameLayout; important-for-accessibility=true; enabled=true",19
+22,14,"[1057,49][1100,105]","resource-id=com.android.systemui:id/mobile_group; class=android.widget.LinearLayout; enabled=true",21
+23,15,"[1057,61][1100,92]","class=android.widget.FrameLayout; enabled=true",22
+24,16,"[1057,61][1100,92]","resource-id=com.android.systemui:id/mobile_signal; class=android.widget.ImageView; enabled=true",23
+25,13,"[1108,49][1165,105]","resource-id=com.android.systemui:id/wifi_combo; class=android.widget.FrameLayout; enabled=true",19
+26,14,"[1116,49][1157,105]","resource-id=com.android.systemui:id/wifi_group; class=android.widget.LinearLayout; enabled=true",25
+27,15,"[1116,61][1157,92]","resource-id=com.android.systemui:id/wifi_combo; class=android.widget.FrameLayout; enabled=true",26
+28,16,"[1116,61][1157,92]","accessibilityText=Wifi two bars.; resource-id=com.android.systemui:id/wifi_signal; class=android.widget.ImageView; important-for-accessibility=true; enabled=true",27
+29,12,"[1173,60][1250,93]","class=androidx.compose.ui.platform.ComposeView; important-for-accessibility=true; enabled=true",18
+30,13,"[1173,60][1250,93]","class=android.view.View; enabled=true",29
+31,14,"[1173,60][1250,93]","resource-id=com.android.systemui:id/battery; class=android.view.View; enabled=true",30
+32,15,"[1173,60][1234,93]","accessibilityText=Battery charging, 100 percent.; class=android.view.View; important-for-accessibility=true; enabled=true",31
+33,2,"[0,0][1344,2992]","class=android.widget.FrameLayout; important-for-accessibility=true; enabled=true",1
+34,3,"[0,0][1344,2992]","class=android.widget.LinearLayout; enabled=true",33
+35,4,"[0,0][1344,2992]","resource-id=android:id/content; class=android.widget.FrameLayout; enabled=true",34
+36,5,"[0,0][1344,2992]","class=android.widget.FrameLayout; enabled=true",35
+37,6,"[0,0][1344,2992]","class=android.widget.FrameLayout; enabled=true",36
+38,7,"[0,0][1344,2992]","class=android.view.View; enabled=true",37
+39,8,"[0,0][1344,2992]","class=android.view.View; enabled=true",38
+40,9,"[0,0][1344,2992]","class=android.view.View; enabled=true",39
+41,10,"[0,0][1344,2992]","class=android.view.View; enabled=true",40
+42,11,"[0,0][1344,2992]","class=android.view.View; enabled=true",41
+43,12,"[0,0][1344,2992]","class=android.view.View; enabled=true",42
+44,13,"[0,0][1344,2992]","class=android.view.View; enabled=true",43
+45,14,"[0,0][1344,319]","class=android.view.View; enabled=true",44
+46,15,"[0,151][168,319]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",45
+47,16,"[0,163][144,307]","accessibilityText=Retour; class=android.widget.ImageView; important-for-accessibility=true; clickable=true; enabled=true",46
+48,15,"[168,193][543,277]","accessibilityText=Transactions; class=android.view.View; important-for-accessibility=true; enabled=true",45
+49,15,"[1023,163][1344,307]","accessibilityText=Relevé; class=android.widget.ImageView; important-for-accessibility=true; clickable=true; enabled=true",45
+50,14,"[48,319][1296,2920]","class=android.view.View; enabled=true",44
+51,15,"[48,319][1296,463]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",50
+52,16,"[168,355][1248,427]","hintText=Rechercher; class=android.widget.EditText; important-for-accessibility=true; clickable=true; enabled=true",51
+53,15,"[48,535][1296,739]","class=android.view.View; enabled=true",50
+54,16,"[48,535][1296,679]","class=android.view.View; enabled=true",53
+55,17,"[48,535][1296,679]","class=android.view.View; enabled=true",54
+56,18,"[48,535][263,679]","class=android.view.View; enabled=true",55
+57,19,"[48,535][239,679]","accessibilityText=Toutes; class=android.widget.Button; important-for-accessibility=true; clickable=true; enabled=true; selected=true",56
+58,18,"[263,535][538,679]","class=android.view.View; enabled=true",55
+59,19,"[263,535][514,679]","accessibilityText=Dépenses; class=android.widget.Button; important-for-accessibility=true; clickable=true; enabled=true",58
+60,18,"[538,535][764,679]","class=android.view.View; enabled=true",55
+61,19,"[538,535][740,679]","accessibilityText=Dépôts; class=android.widget.Button; important-for-accessibility=true; clickable=true; enabled=true",60
+62,15,"[48,319][1296,2920]","scrollable=true; class=android.widget.ScrollView; important-for-accessibility=true; enabled=true",50
+63,16,"[48,739][1296,1363]","accessibilityText=30/04/2026; class=android.view.View; important-for-accessibility=true; enabled=true",62
+64,17,"[48,883][1296,1123]","accessibilityText=LinkedIn
+-11.417 F
+30 avr. - 16:46; class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",63
+65,18,"[48,931][168,1051]","class=android.widget.ImageView; enabled=true",64
+66,18,"[1224,931][1296,1003]","class=android.widget.ImageView; enabled=true",64
+67,17,"[48,1123][1296,1363]","accessibilityText=À My
+-500.000 F
+30 avr. - 10:15; class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",63
+68,18,"[48,1171][168,1291]","class=android.widget.ImageView; enabled=true",67
+69,18,"[1224,1171][1296,1243]","class=android.widget.ImageView; enabled=true",67
+70,16,"[48,1363][1296,2227]","accessibilityText=29/04/2026; class=android.view.View; important-for-accessibility=true; enabled=true",62
+71,17,"[48,1507][1296,1747]","accessibilityText=À Moi-même
+-25.000 F
+29 avr. - 21:18; class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",70
+72,18,"[48,1555][168,1675]","class=android.widget.ImageView; enabled=true",71
+73,18,"[1224,1555][1296,1627]","class=android.widget.ImageView; enabled=true",71
+74,17,"[48,1747][1296,1987]","accessibilityText=Virement via mon Numéro de compte
++1.900.000 F
+29 avr. - 14:00; class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",70
+75,18,"[48,1795][168,1915]","class=android.widget.ImageView; enabled=true",74
+76,18,"[1224,1795][1296,1867]","class=android.widget.ImageView; enabled=true",74
+77,17,"[48,1987][1296,2227]","accessibilityText=À My
+-5.000 F
+29 avr. - 08:19; class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",70
+78,18,"[48,2035][168,2155]","class=android.widget.ImageView; enabled=true",77
+79,18,"[1224,2035][1296,2107]","class=android.widget.ImageView; enabled=true",77
+80,16,"[48,2227][1296,2851]","accessibilityText=27/04/2026; class=android.view.View; important-for-accessibility=true; enabled=true",62
+81,17,"[48,2371][1296,2611]","accessibilityText=Www
+-42.724 F
+27 avr. - 11:13; class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",80
+82,18,"[48,2419][168,2539]","class=android.widget.ImageView; enabled=true",81
+83,18,"[1224,2419][1296,2491]","class=android.widget.ImageView; enabled=true",81
+84,17,"[48,2611][1296,2851]","accessibilityText=De +221775315346
++49.500 F
+27 avr. - 11:12; class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",80
+85,18,"[48,2659][168,2779]","class=android.widget.ImageView; enabled=true",84
+86,18,"[1224,2659][1296,2731]","class=android.widget.ImageView; enabled=true",84
+87,16,"[48,2851][1296,2920]","accessibilityText=26/04/2026; class=android.view.View; important-for-accessibility=true; enabled=true",62

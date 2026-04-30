@@ -79,3 +79,41 @@ def test_ask_composes_with_keyword_and_dates():
     assert args.keyword == "djamo"
     assert args.start == date(2026, 4, 1)
     assert args.end == TODAY
+
+
+def test_no_apps_flag_defaults_to_all_known_apps_in_order():
+    args = parse_args([], today=TODAY)
+    assert args.apps == ["wave", "djamo"]
+
+
+def test_apps_single_value_returns_one_app():
+    args = parse_args(["--apps", "djamo"], today=TODAY)
+    assert args.apps == ["djamo"]
+
+
+def test_apps_comma_list_preserves_user_order():
+    args = parse_args(["--apps", "djamo,wave"], today=TODAY)
+    assert args.apps == ["djamo", "wave"]
+
+
+def test_apps_strips_whitespace_around_names():
+    args = parse_args(["--apps", "wave, djamo"], today=TODAY)
+    assert args.apps == ["wave", "djamo"]
+
+
+def test_apps_bogus_value_exits_non_zero():
+    with pytest.raises(SystemExit) as e:
+        parse_args(["--apps", "bogus"], today=TODAY)
+    assert e.value.code != 0
+
+
+def test_apps_partial_bogus_in_list_exits_non_zero():
+    with pytest.raises(SystemExit) as e:
+        parse_args(["--apps", "wave,bogus"], today=TODAY)
+    assert e.value.code != 0
+
+
+def test_apps_empty_string_exits_non_zero():
+    with pytest.raises(SystemExit) as e:
+        parse_args(["--apps", ""], today=TODAY)
+    assert e.value.code != 0

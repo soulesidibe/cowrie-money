@@ -31,7 +31,7 @@ class AuthDetector:
                 hierarchy = self.driver.inspect_hierarchy()
             except Exception:
                 hierarchy = ""
-            if f"text={landmark_text}" in hierarchy:
+            if _hierarchy_contains_landmark(hierarchy, landmark_text):
                 return
             self._sleep(self.poll_interval)
         self._stdout.write(
@@ -40,3 +40,11 @@ class AuthDetector:
         )
         self._stdout.flush()
         self._stdin.readline()
+
+
+def _hierarchy_contains_landmark(hierarchy: str, landmark: str) -> bool:
+    for prefix in ("text=", "accessibilityText="):
+        for terminator in (";", '"'):
+            if f"{prefix}{landmark}{terminator}" in hierarchy:
+                return True
+    return False
