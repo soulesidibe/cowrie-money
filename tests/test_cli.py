@@ -83,7 +83,7 @@ def test_ask_composes_with_keyword_and_dates():
 
 def test_no_apps_flag_defaults_to_all_known_apps_in_order():
     args = parse_args([], today=TODAY)
-    assert args.apps == ["wave", "djamo", "orange_money"]
+    assert args.apps == ["wave", "djamo", "orange_money", "mysunu"]
 
 
 def test_apps_single_value_returns_one_app():
@@ -94,6 +94,11 @@ def test_apps_single_value_returns_one_app():
 def test_apps_accepts_orange_money_value():
     args = parse_args(["--apps", "orange_money"], today=TODAY)
     assert args.apps == ["orange_money"]
+
+
+def test_apps_accepts_mysunu_value():
+    args = parse_args(["--apps", "mysunu"], today=TODAY)
+    assert args.apps == ["mysunu"]
 
 
 def test_apps_comma_list_preserves_user_order():

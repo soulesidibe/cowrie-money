@@ -1,0 +1,4 @@
+appId: com.mysunu.bank
+---
+- tapOn:
+    text: "Voir +"

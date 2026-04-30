@@ -2,7 +2,7 @@ import argparse
 from dataclasses import dataclass
 from datetime import date, datetime
 
-KNOWN_APPS = ["wave", "djamo", "orange_money"]
+KNOWN_APPS = ["wave", "djamo", "orange_money", "mysunu"]
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,110 @@
+[
+  {
+    "source_app": "mysunu",
+    "amount": -100000,
+    "currency": "XOF",
+    "direction": "out",
+    "timestamp": "2026-04-29T00:00:00+00:00",
+    "timestamp_precision": "day",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "VIREMENT EN FAVEUR DE: CLIENT INTERNE 09520 MOTIF: B2W  (Virt via BICIS Online)",
+    "raw_text": "VIREMENT EN FAVEUR DE: CLIENT INTERNE 09520 MOTIF: B2W  (Virt via BICIS Online)\n29/04/2026\n-100 000 XOF"
+  },
+  {
+    "source_app": "mysunu",
+    "amount": -112408,
+    "currency": "XOF",
+    "direction": "out",
+    "timestamp": "2026-04-29T00:00:00+00:00",
+    "timestamp_precision": "day",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "PAIEMENT 169990 27/04/2026 403570XXXXXX7577 CLAUDE.AI SUBSCRIPTION US 6117172752405518",
+    "raw_text": "PAIEMENT 169990 27/04/2026 403570XXXXXX7577 CLAUDE.AI SUBSCRIPTION US 6117172752405518\n29/04/2026\n-112 408 XOF"
+  },
+  {
+    "source_app": "mysunu",
+    "amount": -562,
+    "currency": "XOF",
+    "direction": "out",
+    "timestamp": "2026-04-29T00:00:00+00:00",
+    "timestamp_precision": "day",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "TAXE TTA PAIEMENT 169990 27/04/2026 403570XXXXXX7577 CLAUDE.AI SUBSCRIPTION US 6117172752405518",
+    "raw_text": "TAXE TTA PAIEMENT 169990 27/04/2026 403570XXXXXX7577 CLAUDE.AI SUBSCRIPTION US 6117172752405518\n29/04/2026\n-562 XOF"
+  },
+  {
+    "source_app": "mysunu",
+    "amount": 412039,
+    "currency": "XOF",
+    "direction": "in",
+    "timestamp": "2026-04-29T00:00:00+00:00",
+    "timestamp_precision": "day",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "-RBT ECHEANCE PRET REF. B255204 AU 30.04.2026",
+    "raw_text": "-RBT ECHEANCE PRET REF. B255204 AU 30.04.2026\n29/04/2026\nEn cours\n412 039 XOF"
+  },
+  {
+    "source_app": "mysunu",
+    "amount": -412039,
+    "currency": "XOF",
+    "direction": "out",
+    "timestamp": "2026-04-29T00:00:00+00:00",
+    "timestamp_precision": "day",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "RBT ECHEANCE PRET REF. B255204 AU 30.04.2026",
+    "raw_text": "RBT ECHEANCE PRET REF. B255204 AU 30.04.2026\n29/04/2026\nEn cours\n-412 039 XOF"
+  },
+  {
+    "source_app": "mysunu",
+    "amount": -416134,
+    "currency": "XOF",
+    "direction": "out",
+    "timestamp": "2026-04-29T00:00:00+00:00",
+    "timestamp_precision": "day",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "-RBT ECHEANCE PRET REF. B255204 AU 30.04.2026",
+    "raw_text": "-RBT ECHEANCE PRET REF. B255204 AU 30.04.2026\n29/04/2026\nEn cours\n-416 134 XOF"
+  },
+  {
+    "source_app": "mysunu",
+    "amount": 100000,
+    "currency": "XOF",
+    "direction": "in",
+    "timestamp": "2026-04-28T00:00:00+00:00",
+    "timestamp_precision": "day",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "VIREMENT RECU DE VOTRE COMPTE N. 11710620019 MOTIF: depense  (Virt via BICIS Online)",
+    "raw_text": "VIREMENT RECU DE VOTRE COMPTE N. 11710620019 MOTIF: depense  (Virt via BICIS Online)\n28/04/2026\n100 000 XOF"
+  },
+  {
+    "source_app": "mysunu",
+    "amount": -200000,
+    "currency": "XOF",
+    "direction": "out",
+    "timestamp": "2026-04-27T00:00:00+00:00",
+    "timestamp_precision": "day",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "VIREMENT EN FAVEUR DE: CLIENT INTERNE 09520 MOTIF: B2W  (Virt via BICIS Online)",
+    "raw_text": "VIREMENT EN FAVEUR DE: CLIENT INTERNE 09520 MOTIF: B2W  (Virt via BICIS Online)\n27/04/2026\n-200 000 XOF"
+  },
+  {
+    "source_app": "mysunu",
+    "amount": 700000,
+    "currency": "XOF",
+    "direction": "in",
+    "timestamp": "2026-04-27T00:00:00+00:00",
+    "timestamp_precision": "day",
+    "transaction_type": null,
+    "counterparty": null,
+    "description": "VIREMENT RECU DE VOTRE COMPTE N. 11710620019 MOTIF: depenses  (Virt via BICIS Online)",
+    "raw_text": "VIREMENT RECU DE VOTRE COMPTE N. 11710620019 MOTIF: depenses  (Virt via BICIS Online)\n27/04/2026\n700 000 XOF"
+  }
+]
