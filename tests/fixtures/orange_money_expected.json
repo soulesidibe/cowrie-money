@@ -9,7 +9,7 @@
     "transaction_type": "Paiement facture effectué",
     "counterparty": "SONATELFIXE",
     "description": "Paiement facture effectué SONATELFIXE",
-    "raw_text": "Paiement facture effectué\n- 52 800 F\nSONATELFIXE\n16:07"
+    "raw_text": "Paiement facture effectué\n- 52 800 F\nSONATELFIXE\n16:07"
   },
   {
     "source_app": "orange_money",
@@ -21,7 +21,7 @@
     "transaction_type": "Paiement rapido effectué",
     "counterparty": "RAPIDO",
     "description": "Paiement rapido effectué RAPIDO",
-    "raw_text": "Paiement rapido effectué\n- 5 000 F\nRAPIDO\n13:43"
+    "raw_text": "Paiement rapido effectué\n- 5 000 F\nRAPIDO\n13:43"
   },
   {
     "source_app": "orange_money",
@@ -33,7 +33,7 @@
     "transaction_type": "Transfert effectué",
     "counterparty": "770990039",
     "description": "Transfert effectué 770990039",
-    "raw_text": "Transfert effectué\n- 106 050 F\n770990039\n13:18"
+    "raw_text": "Transfert effectué\n- 106 050 F\n770990039\n13:18"
   },
   {
     "source_app": "orange_money",
@@ -45,7 +45,7 @@
     "transaction_type": "Virement vers OM effectué",
     "counterparty": "Mon numéro",
     "description": "Virement vers OM effectué Mon numéro",
-    "raw_text": "Virement vers OM effectué\n+ 99 500 F\nMon numéro\n13:18"
+    "raw_text": "Virement vers OM effectué\n+ 99 500 F\nMon numéro\n13:18"
   },
   {
     "source_app": "orange_money",
@@ -57,7 +57,7 @@
     "transaction_type": "Paiement Woyofal effectué",
     "counterparty": "Code : 2554-9957-1246-2072-6423",
     "description": "Paiement Woyofal effectué Code : 2554-9957-1246-2072-6423",
-    "raw_text": "Paiement Woyofal effectué\n- 3 000 F\nCode : 2554-9957-1246-2072-6423\n05:21"
+    "raw_text": "Paiement Woyofal effectué\n- 3 000 F\nCode : 2554-9957-1246-2072-6423\n05:21"
   },
   {
     "source_app": "orange_money",
@@ -69,7 +69,7 @@
     "transaction_type": "Transfert effectué",
     "counterparty": "My Choco Love",
     "description": "Transfert effectué My Choco Love",
-    "raw_text": "Transfert effectué\n- 2 020 F\nMy Choco Love\n19:50"
+    "raw_text": "Transfert effectué\n- 2 020 F\nMy Choco Love\n19:50"
   },
   {
     "source_app": "orange_money",
@@ -81,7 +81,7 @@
     "transaction_type": "Transfert effectué",
     "counterparty": "777161322",
     "description": "Transfert effectué 777161322",
-    "raw_text": "Transfert effectué\n- 808 F\n777161322\n18:38"
+    "raw_text": "Transfert effectué\n- 808 F\n777161322\n18:38"
   },
   {
     "source_app": "orange_money",
@@ -93,6 +93,6 @@
     "transaction_type": "Transfert effectué",
     "counterparty": "777161322",
     "description": "Transfert effectué 777161322",
-    "raw_text": "Transfert effectué\n- 3 030 F\n777161322\n18:34"
+    "raw_text": "Transfert effectué\n- 3 030 F\n777161322\n18:34"
   }
 ]

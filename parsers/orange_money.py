@@ -21,9 +21,13 @@ _FRENCH_MONTHS = {
 }
 
 _HEADER_RE = re.compile(r"^(\d{1,2})\s+([A-Za-zéûÉÛ]+)\s+(\d{4})$")
-_AMOUNT_RE = re.compile(r"^([+-])\s+(\d[\d ]*)\s+F$")
+# OM amounts use unicode whitespace: U+202F (narrow no-break) between digits
+# and U+00A0 (no-break) before F. Python's \s matches both, so we tolerate
+# either ASCII or unicode whitespace and strip all of it before int().
+_AMOUNT_RE = re.compile(r"^([+-])\s+(\d[\d\s]*?)\s*F$")
 _TIME_RE = re.compile(r"^(\d{2}):(\d{2})$")
 _ACCESS_TEXT_RE = re.compile(r"accessibilityText=(.*?)(?=; [a-zA-Z][\w-]*=|$)", re.DOTALL)
+_WHITESPACE_RE = re.compile(r"\s")
 
 
 def _strip_preamble(csv_text: str) -> str:
@@ -55,7 +59,7 @@ def _parse_amount(text: str) -> int | None:
     if not m:
         return None
     sign, digits = m.groups()
-    digits = digits.replace(" ", "")
+    digits = _WHITESPACE_RE.sub("", digits)
     if not digits.isdigit():
         return None
     value = int(digits)
