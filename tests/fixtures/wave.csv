@@ -1,0 +1,124 @@
+element_num,depth,bounds,attributes,parent_num
+0,0,,"",
+1,1,,"",0
+2,2,"[0,0][1344,151]","class=android.widget.FrameLayout; important-for-accessibility=true; enabled=true",1
+3,3,"[0,0][1344,151]","resource-id=com.android.systemui:id/status_bar_launch_animation_container; class=android.widget.FrameLayout; enabled=true",2
+4,3,"[0,0][1344,151]","resource-id=com.android.systemui:id/container; class=android.widget.FrameLayout; enabled=true",2
+5,3,"[0,0][1344,151]","resource-id=com.android.systemui:id/status_bar_container; class=android.widget.FrameLayout; enabled=true",2
+6,4,"[0,0][1344,151]","class=androidx.compose.ui.platform.ComposeView; important-for-accessibility=true; enabled=true",5
+7,5,"[0,0][1344,151]","class=android.view.View; enabled=true",6
+8,6,"[0,0][1344,151]","class=androidx.compose.ui.viewinterop.ViewFactoryHolder; important-for-accessibility=true; enabled=true",7
+9,7,"[0,0][1344,151]","resource-id=com.android.systemui:id/status_bar; class=android.widget.FrameLayout; important-for-accessibility=true; enabled=true",8
+10,8,"[70,0][1274,151]","resource-id=com.android.systemui:id/status_bar_contents; class=android.widget.LinearLayout; enabled=true",9
+11,9,"[82,3][617,151]","resource-id=com.android.systemui:id/status_bar_start_side_container; class=android.widget.FrameLayout; enabled=true",10
+12,10,"[82,3][304,151]","resource-id=com.android.systemui:id/status_bar_start_side_content; class=android.widget.FrameLayout; important-for-accessibility=true; enabled=true",11
+13,11,"[82,3][304,151]","resource-id=com.android.systemui:id/status_bar_start_side_except_heads_up; class=android.widget.LinearLayout; enabled=true",12
+14,12,"[82,49][192,105]","text=15:01; accessibilityText=15:01; resource-id=com.android.systemui:id/clock; class=android.widget.TextView; important-for-accessibility=true; enabled=true",13
+15,12,"[192,3][304,151]","resource-id=com.android.systemui:id/notification_icon_area; class=android.widget.FrameLayout; enabled=true",13
+16,13,"[192,3][304,151]","resource-id=com.android.systemui:id/notificationIcons; class=android.view.ViewGroup; enabled=true",15
+17,14,"[192,3][248,151]","accessibilityText=Android System notification: ; class=android.widget.ImageView; important-for-accessibility=true; enabled=true",16
+18,14,"[248,3][304,151]","accessibilityText=Home notification: ; class=android.widget.ImageView; important-for-accessibility=true; enabled=true",16
+19,9,"[617,3][727,151]","resource-id=com.android.systemui:id/cutout_space_view; class=android.view.View; enabled=true",10
+20,9,"[727,3][1262,151]","resource-id=com.android.systemui:id/status_bar_end_side_container; class=android.widget.FrameLayout; enabled=true",10
+21,10,"[997,3][1262,151]","resource-id=com.android.systemui:id/status_bar_end_side_content; class=android.widget.LinearLayout; enabled=true",20
+22,11,"[997,49][1262,105]","resource-id=com.android.systemui:id/system_icons; class=android.widget.LinearLayout; important-for-accessibility=true; enabled=true",21
+23,12,"[1006,49][1173,105]","resource-id=com.android.systemui:id/statusIcons; class=android.widget.LinearLayout; enabled=true",22
+24,13,"[1006,49][1049,105]","accessibilityText=Bluetooth connected.; class=android.widget.ImageView; important-for-accessibility=true; enabled=true",23
+25,13,"[1049,49][1108,105]","accessibilityText=Orange SN, two bars.; resource-id=com.android.systemui:id/mobile_combo; class=android.widget.FrameLayout; important-for-accessibility=true; enabled=true",23
+26,14,"[1057,49][1100,105]","resource-id=com.android.systemui:id/mobile_group; class=android.widget.LinearLayout; enabled=true",25
+27,15,"[1057,61][1100,92]","class=android.widget.FrameLayout; enabled=true",26
+28,16,"[1057,61][1100,92]","resource-id=com.android.systemui:id/mobile_signal; class=android.widget.ImageView; enabled=true",27
+29,13,"[1108,49][1165,105]","resource-id=com.android.systemui:id/wifi_combo; class=android.widget.FrameLayout; enabled=true",23
+30,14,"[1116,49][1157,105]","resource-id=com.android.systemui:id/wifi_group; class=android.widget.LinearLayout; enabled=true",29
+31,15,"[1116,61][1157,92]","resource-id=com.android.systemui:id/wifi_combo; class=android.widget.FrameLayout; enabled=true",30
+32,16,"[1116,61][1157,92]","accessibilityText=Wifi three bars.; resource-id=com.android.systemui:id/wifi_signal; class=android.widget.ImageView; important-for-accessibility=true; enabled=true",31
+33,12,"[1173,60][1250,93]","class=androidx.compose.ui.platform.ComposeView; important-for-accessibility=true; enabled=true",22
+34,13,"[1173,60][1250,93]","class=android.view.View; enabled=true",33
+35,14,"[1173,60][1250,93]","resource-id=com.android.systemui:id/battery; class=android.view.View; enabled=true",34
+36,15,"[1173,60][1234,93]","accessibilityText=Battery charging, 98 percent.; class=android.view.View; important-for-accessibility=true; enabled=true",35
+37,2,"[0,0][1344,2992]","class=android.widget.FrameLayout; important-for-accessibility=true; enabled=true",1
+38,3,"[0,0][1344,2992]","class=android.widget.LinearLayout; enabled=true",37
+39,4,"[0,0][1344,2992]","class=android.widget.FrameLayout; enabled=true",38
+40,5,"[0,0][1344,2992]","resource-id=com.wave.personal:id/action_bar_root; class=android.widget.LinearLayout; enabled=true",39
+41,6,"[0,0][1344,2992]","resource-id=android:id/content; class=android.widget.FrameLayout; enabled=true",40
+42,7,"[0,0][1344,2992]","class=android.widget.LinearLayout; enabled=true",41
+43,8,"[0,0][1344,2992]","class=androidx.compose.ui.platform.ComposeView; important-for-accessibility=true; enabled=true",42
+44,9,"[0,0][1344,2992]","class=android.view.View; enabled=true",43
+45,10,"[0,0][1344,2992]","class=android.view.View; important-for-accessibility=true; enabled=true",44
+46,11,"[48,297][1296,441]","class=android.widget.EditText; important-for-accessibility=true; clickable=true; enabled=true",45
+47,12,"[84,297][1260,441]","class=android.view.View; enabled=true",46
+48,13,"[36,297][180,441]","class=android.view.View; enabled=true",47
+49,13,"[168,297][418,441]","class=android.view.View; enabled=true",47
+50,13,"[168,348][276,390]","text=Search; class=android.widget.TextView; important-for-accessibility=true; enabled=true",47
+51,11,"[48,436][328,580]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",45
+52,12,"[144,487][292,529]","text=Transfers; class=android.widget.TextView; important-for-accessibility=true; enabled=true",51
+53,11,"[352,438][551,582]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",45
+54,12,"[448,489][515,531]","text=Bills; class=android.widget.TextView; important-for-accessibility=true; enabled=true",53
+55,11,"[575,436][787,580]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",45
+56,12,"[671,487][751,529]","text=Vault; class=android.widget.TextView; important-for-accessibility=true; enabled=true",55
+57,11,"[811,436][1017,580]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",45
+58,12,"[907,487][981,529]","text=Card; class=android.widget.TextView; important-for-accessibility=true; enabled=true",57
+59,11,"[0,601][1344,2992]","scrollable=true; class=android.view.View; important-for-accessibility=true; enabled=true",45
+60,12,"[48,601][1296,835]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",59
+61,13,"[96,649][1083,745]","text=Code Woyofal: 2258 7951 5453 9861 4644
+(9.0 kWh); class=android.widget.TextView; important-for-accessibility=true; enabled=true",60
+62,13,"[1107,649][1248,697]","text=-1.500F; class=android.widget.TextView; important-for-accessibility=true; enabled=true",60
+63,13,"[96,745][304,787]","text=Apr 30, 12:35; class=android.widget.TextView; important-for-accessibility=true; enabled=true",60
+64,12,"[48,835][1296,1021]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",59
+65,13,"[96,883][1060,931]","text=Paiement Super Marché Abdoul Latif; class=android.widget.TextView; important-for-accessibility=true; enabled=true",64
+66,13,"[1084,883][1248,931]","text=-12.750F; class=android.widget.TextView; important-for-accessibility=true; enabled=true",64
+67,13,"[96,931][304,973]","text=Apr 29, 21:19; class=android.widget.TextView; important-for-accessibility=true; enabled=true",64
+68,12,"[48,1021][1296,1207]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",59
+69,13,"[96,1069][1073,1117]","text=De DJAMO; class=android.widget.TextView; important-for-accessibility=true; enabled=true",68
+70,13,"[1097,1069][1248,1117]","text=25.000F; class=android.widget.TextView; important-for-accessibility=true; enabled=true",68
+71,13,"[96,1117][304,1159]","text=Apr 29, 21:18; class=android.widget.TextView; important-for-accessibility=true; enabled=true",68
+72,12,"[48,1207][1296,1393]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",59
+73,13,"[96,1255][1083,1303]","text=Sent to Kabe D 78 457 92 79; class=android.widget.TextView; important-for-accessibility=true; enabled=true",72
+74,13,"[1107,1255][1248,1303]","text=-9.595F; class=android.widget.TextView; important-for-accessibility=true; enabled=true",72
+75,13,"[96,1303][304,1345]","text=Apr 28, 13:44; class=android.widget.TextView; important-for-accessibility=true; enabled=true",72
+76,12,"[48,1393][1296,1579]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",59
+77,13,"[96,1441][1083,1489]","text=Sent to Yigo D 76 240 60 43; class=android.widget.TextView; important-for-accessibility=true; enabled=true",76
+78,13,"[1107,1441][1248,1489]","text=-1.010F; class=android.widget.TextView; important-for-accessibility=true; enabled=true",76
+79,13,"[96,1489][304,1531]","text=Apr 27, 19:17; class=android.widget.TextView; important-for-accessibility=true; enabled=true",76
+80,12,"[48,1579][1296,1765]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",59
+81,13,"[96,1627][1073,1675]","text=De DJAMO; class=android.widget.TextView; important-for-accessibility=true; enabled=true",80
+82,13,"[1097,1627][1248,1675]","text=11.000F; class=android.widget.TextView; important-for-accessibility=true; enabled=true",80
+83,13,"[96,1675][304,1717]","text=Apr 26, 14:55; class=android.widget.TextView; important-for-accessibility=true; enabled=true",80
+84,12,"[48,1765][1296,1999]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",59
+85,13,"[96,1813][1083,1909]","text=Code Woyofal: 6921 2220 9774 9052 0532
+(15.1 kWh); class=android.widget.TextView; important-for-accessibility=true; enabled=true",84
+86,13,"[1107,1813][1248,1861]","text=-2.500F; class=android.widget.TextView; important-for-accessibility=true; enabled=true",84
+87,13,"[96,1909][304,1951]","text=Apr 26, 08:18; class=android.widget.TextView; important-for-accessibility=true; enabled=true",84
+88,12,"[48,1999][1296,2185]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",59
+89,13,"[96,2047][1083,2095]","text=Paiement Lavage Aly Express; class=android.widget.TextView; important-for-accessibility=true; enabled=true",88
+90,13,"[1107,2047][1248,2095]","text=-3.000F; class=android.widget.TextView; important-for-accessibility=true; enabled=true",88
+91,13,"[96,2095][304,2137]","text=Apr 25, 15:46; class=android.widget.TextView; important-for-accessibility=true; enabled=true",88
+92,12,"[48,2185][1296,2371]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",59
+93,13,"[96,2233][1118,2281]","text=Paiement Boutique Baye Karim Backé; class=android.widget.TextView; important-for-accessibility=true; enabled=true",92
+94,13,"[1142,2233][1248,2281]","text=-200F; class=android.widget.TextView; important-for-accessibility=true; enabled=true",92
+95,13,"[96,2281][304,2323]","text=Apr 23, 18:45; class=android.widget.TextView; important-for-accessibility=true; enabled=true",92
+96,12,"[48,2371][1296,2557]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",59
+97,13,"[96,2419][1083,2467]","text=Paiement Super Marché Abdoul Latif; class=android.widget.TextView; important-for-accessibility=true; enabled=true",96
+98,13,"[1107,2419][1248,2467]","text=-4.200F; class=android.widget.TextView; important-for-accessibility=true; enabled=true",96
+99,13,"[96,2467][304,2509]","text=Apr 23, 18:39; class=android.widget.TextView; important-for-accessibility=true; enabled=true",96
+100,12,"[48,2557][1296,2743]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",59
+101,13,"[96,2605][1118,2653]","text=Paiement Boutique Baye Karim Backé; class=android.widget.TextView; important-for-accessibility=true; enabled=true",100
+102,13,"[1142,2605][1248,2653]","text=-850F; class=android.widget.TextView; important-for-accessibility=true; enabled=true",100
+103,13,"[96,2653][304,2695]","text=Apr 23, 17:56; class=android.widget.TextView; important-for-accessibility=true; enabled=true",100
+104,12,"[48,2743][1296,2929]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",59
+105,13,"[96,2791][1060,2839]","text=Sent to Mouhamadou T 77 924 62 00; class=android.widget.TextView; important-for-accessibility=true; enabled=true",104
+106,13,"[1084,2791][1248,2839]","text=-25.250F; class=android.widget.TextView; important-for-accessibility=true; enabled=true",104
+107,13,"[96,2839][304,2881]","text=Apr 22, 15:19; class=android.widget.TextView; important-for-accessibility=true; enabled=true",104
+108,12,"[48,2929][1296,2992]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",59
+109,13,"[96,2977][1073,2992]","text=De DJAMO; class=android.widget.TextView; important-for-accessibility=true; enabled=true",108
+110,13,"[1097,2977][1248,2992]","text=30.000F; class=android.widget.TextView; important-for-accessibility=true; enabled=true",108
+111,11,"[600,469][744,613]","class=android.view.View; enabled=true",45
+112,12,"[600,469][744,613]","class=android.view.View; enabled=true",111
+113,13,"[648,517][696,565]","class=android.view.View; enabled=true",112
+114,11,"[0,0][1344,319]","class=android.view.View; enabled=true",45
+115,12,"[0,151][1344,319]","class=android.view.View; enabled=true",114
+116,13,"[12,163][156,307]","class=android.view.View; important-for-accessibility=true; clickable=true; enabled=true",115
+117,14,"[48,199][120,271]","accessibilityText=Back; class=android.view.View; important-for-accessibility=true; enabled=true",116
+118,14,"[24,175][144,295]","class=android.widget.Button; important-for-accessibility=true; enabled=true",116
+119,13,"[168,163][513,307]","class=android.view.View; enabled=true",115
+120,14,"[168,205][465,264]","text=Transactions; class=android.widget.TextView; important-for-accessibility=true; enabled=true",119

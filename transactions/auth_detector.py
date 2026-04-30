@@ -1,0 +1,42 @@
+import sys
+import time
+
+from transactions.maestro_driver import MaestroDriver
+
+
+class AuthDetector:
+    def __init__(
+        self,
+        driver: MaestroDriver,
+        *,
+        poll_interval_seconds: float = 1.0,
+        timeout_seconds: float = 30.0,
+        sleep=time.sleep,
+        now=time.monotonic,
+        stdin=sys.stdin,
+        stdout=sys.stdout,
+    ):
+        self.driver = driver
+        self.poll_interval = poll_interval_seconds
+        self.timeout = timeout_seconds
+        self._sleep = sleep
+        self._now = now
+        self._stdin = stdin
+        self._stdout = stdout
+
+    def wait_for_landmark(self, landmark_text: str, *, app_label: str) -> None:
+        deadline = self._now() + self.timeout
+        while self._now() < deadline:
+            try:
+                hierarchy = self.driver.inspect_hierarchy()
+            except Exception:
+                hierarchy = ""
+            if f"text={landmark_text}" in hierarchy:
+                return
+            self._sleep(self.poll_interval)
+        self._stdout.write(
+            f"Could not auto-detect post-auth state for {app_label}. "
+            f"Authenticate the app, then press Enter to continue. "
+        )
+        self._stdout.flush()
+        self._stdin.readline()
