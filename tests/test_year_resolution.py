@@ -1,4 +1,4 @@
-from parsers._dates import resolve_year
+from cowrie.parsers._dates import resolve_year
 
 
 def test_missing_year_resolves_to_todays_year():

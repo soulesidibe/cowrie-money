@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from transactions import __main__ as orch
-from transactions.schema import ExtractionError, Transaction
+from cowrie import __main__ as orch
+from cowrie.schema import ExtractionError, Transaction
 
 
 def _tx(app: str, raw: str = "row", ts: str = "2026-04-22T15:19:00+00:00") -> Transaction:

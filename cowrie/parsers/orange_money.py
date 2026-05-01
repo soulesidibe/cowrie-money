@@ -3,7 +3,7 @@ import io
 import re
 from datetime import datetime, timezone
 
-from transactions.schema import Transaction
+from cowrie.schema import Transaction
 
 _FRENCH_MONTHS = {
     "janvier": 1,

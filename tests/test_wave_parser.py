@@ -2,7 +2,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from parsers.wave import parse
+from cowrie.parsers.wave import parse
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

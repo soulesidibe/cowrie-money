@@ -1,10 +1,10 @@
 from datetime import date
 
-from parsers.mysunu import parse as parse_mysunu_hierarchy
-from transactions.auth_detector import AuthDeclined, AuthDetector
-from transactions.maestro_driver import MaestroDriver
-from transactions.schema import ExtractionError, Transaction
-from transactions.scroll_loop import collect_paginated
+from cowrie.parsers.mysunu import parse as parse_mysunu_hierarchy
+from cowrie.auth_detector import AuthDeclined, AuthDetector
+from cowrie.maestro_driver import MaestroDriver
+from cowrie.schema import ExtractionError, Transaction
+from cowrie.scroll_loop import collect_paginated
 
 MYSUNU_APP_ID = "com.mysunu.bank"
 MYSUNU_AUTH_LANDMARK = "Voir +"

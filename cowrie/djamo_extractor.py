@@ -1,10 +1,10 @@
 from datetime import date
 
-from parsers.djamo import parse as parse_djamo_hierarchy
-from transactions.auth_detector import AuthDeclined, AuthDetector
-from transactions.maestro_driver import MaestroDriver
-from transactions.schema import ExtractionError, Transaction
-from transactions.scroll_loop import collect_paginated
+from cowrie.parsers.djamo import parse as parse_djamo_hierarchy
+from cowrie.auth_detector import AuthDeclined, AuthDetector
+from cowrie.maestro_driver import MaestroDriver
+from cowrie.schema import ExtractionError, Transaction
+from cowrie.scroll_loop import collect_paginated
 
 DJAMO_APP_ID = "com.djamo.app"
 DJAMO_AUTH_LANDMARK = "Déposer de l'argent"

@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from parsers.djamo import parse
+from cowrie.parsers.djamo import parse
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

@@ -1,7 +1,7 @@
 import sys
 import time
 
-from transactions.maestro_driver import MaestroDriver
+from cowrie.maestro_driver import MaestroDriver
 
 
 class AuthDeclined(Exception):

@@ -1,7 +1,7 @@
 import json
 
-from transactions.output import format_json, format_pretty
-from transactions.schema import Transaction
+from cowrie.output import format_json, format_pretty
+from cowrie.schema import Transaction
 
 
 def _tx(**overrides) -> Transaction:

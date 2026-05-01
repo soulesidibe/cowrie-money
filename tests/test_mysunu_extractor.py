@@ -1,7 +1,7 @@
-from transactions.auth_detector import AuthDeclined
-from transactions.maestro_driver import MaestroDriverError
-from transactions.mysunu_extractor import MySunuExtractor
-from transactions.schema import ExtractionError
+from cowrie.auth_detector import AuthDeclined
+from cowrie.maestro_driver import MaestroDriverError
+from cowrie.mysunu_extractor import MySunuExtractor
+from cowrie.schema import ExtractionError
 
 
 class FakeDriver:

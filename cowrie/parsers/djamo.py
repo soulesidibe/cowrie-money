@@ -3,15 +3,27 @@ import io
 import re
 from datetime import datetime, timezone
 
-from transactions.schema import Transaction
+from cowrie.schema import Transaction
 
-_DATE_RE = re.compile(r"^(\d{2})/(\d{2})/(\d{4})$")
-_AMOUNT_RE = re.compile(r"^(-?)\s*(\d[\d\s]*?)\s*XOF$")
-_ACCESS_TEXT_RE = re.compile(
-    r"accessibilityText=(.*?)(?=; [a-zA-Z][\w-]*=|$)", re.DOTALL
-)
-_WHITESPACE_RE = re.compile(r"\s")
-_STATUS_LINES = {"En cours"}
+_FRENCH_MONTH_ABBREVS = {
+    "janv.": 1,
+    "févr.": 2,
+    "mars": 3,
+    "avr.": 4,
+    "mai": 5,
+    "juin": 6,
+    "juil.": 7,
+    "août": 8,
+    "sept.": 9,
+    "oct.": 10,
+    "nov.": 11,
+    "déc.": 12,
+}
+
+_HEADER_RE = re.compile(r"^(\d{2})/(\d{2})/(\d{4})$")
+_AMOUNT_RE = re.compile(r"^([+-])([\d.]+)\s*F$")
+_DATE_RE = re.compile(r"^(\d{1,2})\s+([a-zéû.]+)\s+-\s+(\d{2}):(\d{2})$")
+_ACCESS_TEXT_RE = re.compile(r"accessibilityText=(.*?)(?=; [a-zA-Z][\w-]*=|$)", re.DOTALL)
 
 
 def _strip_preamble(csv_text: str) -> str:
@@ -32,40 +44,55 @@ def _parse_amount(text: str) -> int | None:
     if not m:
         return None
     sign, digits = m.groups()
-    digits = _WHITESPACE_RE.sub("", digits)
+    digits = digits.replace(".", "")
     if not digits.isdigit():
         return None
     value = int(digits)
     return -value if sign == "-" else value
 
 
-def _parse_date(text: str) -> str | None:
+def _parse_date(text: str, year: int) -> str | None:
     m = _DATE_RE.match(text)
     if not m:
         return None
-    day, month, year = m.groups()
-    dt = datetime(int(year), int(month), int(day), tzinfo=timezone.utc)
+    day, mon_token, hour, minute = m.groups()
+    month = _FRENCH_MONTH_ABBREVS.get(mon_token)
+    if month is None:
+        return None
+    dt = datetime(year, month, int(day), int(hour), int(minute), tzinfo=timezone.utc)
     return dt.isoformat()
+
+
+def _find_header_year(
+    elem: str, parent: dict[str, str], access_text: dict[str, str]
+) -> int | None:
+    cur = parent.get(elem, "")
+    while cur:
+        text = access_text.get(cur, "")
+        m = _HEADER_RE.match(text)
+        if m:
+            return int(m.group(3))
+        cur = parent.get(cur, "")
+    return None
 
 
 def parse(csv_text: str) -> list[Transaction]:
     reader = csv.DictReader(io.StringIO(_strip_preamble(csv_text)))
 
-    elements: list[tuple[int, str]] = []
+    parent: dict[str, str] = {}
+    access_text: dict[str, str] = {}
     for row in reader:
         elem = row.get("element_num") or ""
         if not elem:
             continue
+        parent[elem] = row.get("parent_num") or ""
         text = _extract_access_text(row.get("attributes") or "")
         if text is not None:
-            elements.append((int(elem), text))
-
-    elements.sort(key=lambda e: e[0])
+            access_text[elem] = text
 
     transactions: list[Transaction] = []
-    for _elem_num, text in elements:
-        if "\n" not in text:
-            continue
+    for elem in sorted(access_text.keys(), key=int):
+        text = access_text[elem]
         lines = text.split("\n")
         if len(lines) < 3:
             continue
@@ -79,28 +106,29 @@ def parse(csv_text: str) -> list[Transaction]:
         if amount_idx is None or date_idx is None:
             continue
 
+        year = _find_header_year(elem, parent, access_text)
+        if year is None:
+            continue
+
         amount = _parse_amount(lines[amount_idx])
-        timestamp = _parse_date(lines[date_idx])
+        timestamp = _parse_date(lines[date_idx], year)
         if amount is None or timestamp is None:
             continue
 
         desc_lines = [
-            l
-            for i, l in enumerate(lines)
-            if i != amount_idx and i != date_idx and l not in _STATUS_LINES
+            l for i, l in enumerate(lines)
+            if i != amount_idx and i != date_idx and not _HEADER_RE.match(l)
         ]
-        if not desc_lines:
-            continue
         description = "\n".join(desc_lines)
 
         transactions.append(
             Transaction(
-                source_app="mysunu",
+                source_app="djamo",
                 amount=amount,
                 currency="XOF",
                 direction="out" if amount < 0 else "in",
                 timestamp=timestamp,
-                timestamp_precision="day",
+                timestamp_precision="minute",
                 transaction_type=None,
                 counterparty=None,
                 description=description,

@@ -1,10 +1,10 @@
 from datetime import date
 
-from parsers.orange_money import parse as parse_orange_money_hierarchy
-from transactions.auth_detector import AuthDeclined, AuthDetector
-from transactions.maestro_driver import MaestroDriver
-from transactions.schema import ExtractionError, Transaction
-from transactions.scroll_loop import collect_paginated
+from cowrie.parsers.orange_money import parse as parse_orange_money_hierarchy
+from cowrie.auth_detector import AuthDeclined, AuthDetector
+from cowrie.maestro_driver import MaestroDriver
+from cowrie.schema import ExtractionError, Transaction
+from cowrie.scroll_loop import collect_paginated
 
 ORANGE_MONEY_APP_ID = "com.orange.myorange.osn"
 ORANGE_MONEY_AUTH_LANDMARK = "Voir plus"

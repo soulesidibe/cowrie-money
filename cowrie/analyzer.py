@@ -7,7 +7,7 @@ from claude_agent_sdk import (
     query,
 )
 
-from transactions.schema import Transaction
+from cowrie.schema import Transaction
 
 DEFAULT_MODEL = "claude-sonnet-4-6"
 

@@ -1,5 +1,5 @@
 [project]
-name = "transactions"
+name = "cowrie-money"
 version = "0.1.0"
 description = "Aggregate and analyze transactions across mobile money and banking apps"
 requires-python = ">=3.11"
@@ -13,12 +13,15 @@ dev = [
     "pytest>=8.0",
 ]
 
+[project.scripts]
+cowrie = "cowrie.__main__:main"
+
 [build-system]
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["transactions*", "parsers*"]
+include = ["cowrie*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -3,8 +3,8 @@ import io
 import re
 from datetime import date, datetime, timezone
 
-from parsers._dates import resolve_year
-from transactions.schema import Transaction
+from cowrie.parsers._dates import resolve_year
+from cowrie.schema import Transaction
 
 _MONTHS = {
     "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,

@@ -2,7 +2,7 @@ import io
 
 import pytest
 
-from transactions.auth_detector import AuthDeclined, AuthDetector
+from cowrie.auth_detector import AuthDeclined, AuthDetector
 
 
 class FakeDriver:

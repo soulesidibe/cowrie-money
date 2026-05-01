@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from transactions.schema import Transaction
+from cowrie.schema import Transaction
 
 
 def filter_transactions(

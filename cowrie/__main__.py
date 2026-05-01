@@ -13,18 +13,18 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from transactions.analyzer import LlmAnalyzer
-from transactions.auth_detector import AuthDetector
-from transactions.cli import CliArgs, parse_args
-from transactions.djamo_extractor import DjamoExtractor
-from transactions.filter import filter_transactions
-from transactions.maestro_driver import MaestroDriver
-from transactions.mysunu_extractor import MySunuExtractor
-from transactions.orange_money_extractor import OrangeMoneyExtractor
-from transactions.output import format_json, format_pretty
-from transactions.persistor import RunPersistor
-from transactions.schema import ExtractionError, Transaction
-from transactions.wave_extractor import WaveExtractor
+from cowrie.analyzer import LlmAnalyzer
+from cowrie.auth_detector import AuthDetector
+from cowrie.cli import CliArgs, parse_args
+from cowrie.djamo_extractor import DjamoExtractor
+from cowrie.filter import filter_transactions
+from cowrie.maestro_driver import MaestroDriver
+from cowrie.mysunu_extractor import MySunuExtractor
+from cowrie.orange_money_extractor import OrangeMoneyExtractor
+from cowrie.output import format_json, format_pretty
+from cowrie.persistor import RunPersistor
+from cowrie.schema import ExtractionError, Transaction
+from cowrie.wave_extractor import WaveExtractor
 
 DEFAULT_LAST_N = 10
 RUNS_DIR = Path("runs")
@@ -73,7 +73,7 @@ async def _run(argv: list[str]) -> int:
         transactions=transactions,
         started_at=started_at,
         ended_at=ended_at,
-        command="python -m transactions " + " ".join(argv),
+        command="cowrie " + " ".join(argv),
         inputs=inputs,
         apps_used=args.apps,
         errors=error_dicts,

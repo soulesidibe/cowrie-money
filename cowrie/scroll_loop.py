@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from typing import Callable
 
-from transactions.schema import Transaction
+from cowrie.schema import Transaction
 
 
 def collect_paginated(

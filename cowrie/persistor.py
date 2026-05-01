@@ -2,7 +2,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from transactions.schema import Transaction
+from cowrie.schema import Transaction
 
 
 class RunPersistor:

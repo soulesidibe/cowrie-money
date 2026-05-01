@@ -1,7 +1,7 @@
 import json
 
-from transactions.analyzer import build_ask_prompt, build_summary_prompt
-from transactions.schema import Transaction
+from cowrie.analyzer import build_ask_prompt, build_summary_prompt
+from cowrie.schema import Transaction
 
 
 def _tx(description: str) -> Transaction:

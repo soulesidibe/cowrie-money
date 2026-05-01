@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from parsers.mysunu import parse
+from cowrie.parsers.mysunu import parse
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

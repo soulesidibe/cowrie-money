@@ -2,10 +2,10 @@ from datetime import date
 
 import pytest
 
-from transactions.auth_detector import AuthDeclined
-from transactions.maestro_driver import MaestroDriverError
-from transactions.schema import ExtractionError, Transaction
-from transactions.wave_extractor import WaveExtractor
+from cowrie.auth_detector import AuthDeclined
+from cowrie.maestro_driver import MaestroDriverError
+from cowrie.schema import ExtractionError, Transaction
+from cowrie.wave_extractor import WaveExtractor
 
 TODAY = date(2026, 4, 30)
 
@@ -133,7 +133,7 @@ def test_extract_returns_no_error_on_success_path(monkeypatch):
     def fake_collect(**kwargs):
         return list(captured)
 
-    import transactions.wave_extractor as mod
+    import cowrie.wave_extractor as mod
     monkeypatch.setattr(mod, "collect_paginated", fake_collect)
 
     txs, err = _extractor(driver, auth).extract()

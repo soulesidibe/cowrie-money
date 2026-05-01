@@ -1,7 +1,7 @@
 from datetime import date
 
-from transactions.filter import filter_transactions
-from transactions.schema import Transaction
+from cowrie.filter import filter_transactions
+from cowrie.schema import Transaction
 
 
 def _tx(

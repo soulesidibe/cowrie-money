@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from transactions.cli import parse_args
+from cowrie.cli import parse_args
 
 TODAY = date(2026, 4, 30)
 

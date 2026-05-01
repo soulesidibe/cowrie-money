@@ -33,7 +33,7 @@ _EPILOG = (
 
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="python -m transactions",
+        prog="cowrie",
         description="Aggregate and analyze transactions across mobile money and banking apps.",
         epilog=_EPILOG,
         formatter_class=argparse.RawDescriptionHelpFormatter,

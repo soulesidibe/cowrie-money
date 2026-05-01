@@ -1,4 +1,4 @@
-from transactions.schema import ExtractionError
+from cowrie.schema import ExtractionError
 
 
 def test_to_dict_returns_app_stage_message():

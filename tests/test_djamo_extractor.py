@@ -1,9 +1,9 @@
 import pytest
 
-from transactions.auth_detector import AuthDeclined
-from transactions.djamo_extractor import DjamoExtractor
-from transactions.maestro_driver import MaestroDriverError
-from transactions.schema import ExtractionError
+from cowrie.auth_detector import AuthDeclined
+from cowrie.djamo_extractor import DjamoExtractor
+from cowrie.maestro_driver import MaestroDriverError
+from cowrie.schema import ExtractionError
 
 
 class FakeDriver:

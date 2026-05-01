@@ -1,6 +1,6 @@
 import json
 
-from transactions.schema import Transaction
+from cowrie.schema import Transaction
 
 
 def format_json(transactions: list[Transaction]) -> str:

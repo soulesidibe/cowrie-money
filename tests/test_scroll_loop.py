@@ -1,7 +1,7 @@
 from datetime import date
 
-from transactions.schema import Transaction
-from transactions.scroll_loop import collect_paginated
+from cowrie.schema import Transaction
+from cowrie.scroll_loop import collect_paginated
 
 
 def _tx(timestamp: str, raw: str) -> Transaction:
